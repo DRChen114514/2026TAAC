@@ -1,0 +1,114 @@
+{
+  "_description": "Feature group schema for the ESMM+NISE CVR model.  All 117 raw features are partitioned into cat / num / seq / meta groups.  Edit column names and cardinalities to match your actual data.",
+
+  "cat_features": {
+    "_description": "Categorical features — each is an integer index into a vocabulary.  cardinalities must match the vocab size (including a reserved padding index 0).",
+    "columns": [
+      "user_id",           "item_id",            "category_l1",
+      "category_l2",       "category_l3",        "brand_id",
+      "seller_id",         "city_level",         "os_type",
+      "device_model",      "network_type",       "app_version",
+      "ad_position",       "creative_type",      "creative_size",
+      "landing_page_type", "promotion_type",     "payment_method",
+      "user_level",        "vip_tier",           "channel_id",
+      "campaign_id",       "adgroup_id",         "keyword_id",
+      "age_bucket",        "gender",             "education",
+      "occupation",        "income_level",       "marital_status",
+      "province",          "city",               "district",
+      "hour_of_day",       "day_of_week",        "is_holiday",
+      "is_weekend",        "season",             "weather_type",
+      "browsing_device",   "last_purchase_cat",  "top_search_cat",
+      "fav_brand_1",       "fav_brand_2",        "fav_brand_3",
+      "user_lifecycle",    "registration_source","media_source",
+      "click_env",         "deep_link_flag",     "preload_flag"
+    ],
+    "cardinalities": [
+      10000000, 5000000,  50,
+      200,      800,      100000,
+      500000,   6,        10,
+      5000,     4,        50,
+      20,       30,       15,
+      8,        15,       12,
+      8,        5,        5000,
+      1000,     100000,   50000,
+      12,       3,        10,
+      20,       10,       5,
+      50,       500,      2000,
+      8,        2,        50,
+      10,       4,        5,
+      8,        50,       30,
+      30,       10,       5,
+      15,       20,       50,
+      50,       10,       15,
+      5,        10,       5
+    ]
+  },
+
+  "num_features": {
+    "_description": "Numerical / dense features — raw float values (will be N-ary encoded).",
+    "columns": [
+      "user_age",
+      "user_active_days_7d",
+      "user_active_days_30d",
+      "user_click_cnt_1d",
+      "user_click_cnt_7d",
+      "user_click_cnt_30d",
+      "user_imp_cnt_1d",
+      "user_cvr_7d",
+      "user_cvr_30d",
+      "item_price",
+      "item_sales_volume",
+      "item_review_score",
+      "item_review_count",
+      "item_ctr_7d",
+      "item_cvr_7d",
+      "user_item_dist",
+      "time_since_last_click",
+      "time_since_last_buy",
+      "ad_bid_price",
+      "user_value_score"
+    ]
+  },
+
+  "seq_features": {
+    "_description": "Cross-domain click-ID sequences.  Each domain is a variable-length integer array (0 = padding).",
+    "domains": [
+      {
+        "name": "domain_A_search",
+        "column": "seq_domain_A",
+        "vocab_size": 200000,
+        "max_length": 100
+      },
+      {
+        "name": "domain_B_feed",
+        "column": "seq_domain_B",
+        "vocab_size": 150000,
+        "max_length": 80
+      },
+      {
+        "name": "domain_C_recommend",
+        "column": "seq_domain_C",
+        "vocab_size": 300000,
+        "max_length": 120
+      },
+      {
+        "name": "domain_D_promotion",
+        "column": "seq_domain_D",
+        "vocab_size": 100000,
+        "max_length": 60
+      }
+    ]
+  },
+
+  "meta_features": {
+    "_description": "Pre-computed meta features (output of MetaFeaturePredictor LGB model).",
+    "columns": ["age_prob", "gender_prob"]
+  },
+
+  "label_columns": {
+    "click": "label_click",
+    "conversion": "label_cvr"
+  },
+
+  "id_column": "user_id"
+}

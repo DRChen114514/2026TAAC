@@ -1,0 +1,67 @@
+{
+  "feature_groups": {
+    "U1": {
+      "name": "user_basic",
+      "features": ["user_id", "gender", "age_level", "city_level"],
+      "vocab_sizes": [100000, 3, 10, 500],
+      "dim": 64,
+      "description": "用户基础画像特征"
+    },
+    "U2": {
+      "name": "user_context",
+      "features": ["device_type", "os_type", "log_type", "scene_type", "hour_bin"],
+      "vocab_sizes": [10, 5, 3, 8, 24],
+      "dim": 32,
+      "description": "用户上下文/场景特征"
+    },
+    "U3": {
+      "name": "user_stats",
+      "features": ["click_cnt_7d", "click_cnt_30d", "conv_rate_30d", "active_days_7d"],
+      "vocab_sizes": [100, 500, 100, 8],
+      "dim": 32,
+      "description": "用户统计特征"
+    },
+    "I1": {
+      "name": "item_basic",
+      "features": ["item_id", "category_id", "brand_id", "seller_id"],
+      "vocab_sizes": [50000, 1000, 10000, 5000],
+      "dim": 64,
+      "description": "商品基础特征"
+    },
+    "I2": {
+      "name": "item_auxiliary",
+      "features": ["price_level", "delivery_type", "item_type", "stock_status"],
+      "vocab_sizes": [10, 5, 20, 3],
+      "dim": 32,
+      "description": "商品辅助特征"
+    },
+    "S1": {
+      "name": "user_click_seq",
+      "features": ["seq_item_id", "seq_category_id", "seq_action_type", "seq_time_gap"],
+      "vocab_sizes": [50000, 1000, 5, 100],
+      "dim": 64,
+      "description": "用户点击行为序列"
+    }
+  },
+  "d_model": 128,
+  "n_heads": 8,
+  "n_transformer_layers": 2,
+  "max_seq_len": 50,
+  "dropout": 0.1,
+  "multi_task": {
+    "ctr_weight": 1.0,
+    "ctcvr_weight": 1.0,
+    "cvr_weight": 0.5
+  },
+  "focal_loss": {
+    "alpha": 0.25,
+    "gamma": 2.0
+  },
+  "training": {
+    "batch_size": 1024,
+    "learning_rate": 0.001,
+    "epochs": 50,
+    "early_stopping_patience": 5,
+    "warmup_steps": 1000
+  }
+}
